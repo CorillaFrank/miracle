@@ -1,0 +1,463 @@
+
+/* ===== ESTILO PUNK ===== */
+.punk-navbar {
+  background: linear-gradient(180deg, #1a0a0a 0%, #2d0a0a 50%, #1a0a0a 100%);
+  border-bottom: 3px solid #ff0033;
+  box-shadow: 0 0 30px rgba(255, 0, 51, 0.3),
+              inset 0 0 30px rgba(255, 0, 51, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: 'Courier New', monospace;
+}
+
+.punk-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 75px;
+  position: relative;
+}
+
+/* ===== LOGO ===== */
+.punk-logo a {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  position: relative;
+}
+
+.logo-text {
+  font-size: 32px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255, 0, 51, 0.8),
+               0 0 40px rgba(255, 0, 51, 0.4),
+               2px 2px 0 #ff0033,
+               -2px -2px 0 #ff0033;
+  letter-spacing: 4px;
+  font-family: 'Impact', 'Arial Black', sans-serif;
+}
+
+.logo-sub {
+  font-size: 10px;
+  color: #ff0033;
+  letter-spacing: 8px;
+  margin-top: -2px;
+  text-shadow: 0 0 10px rgba(255, 0, 51, 0.6);
+  font-family: 'Courier New', monospace;
+}
+
+/* ===== MENÚ DESKTOP ===== */
+.punk-menu-desktop {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.punk-menu-item {
+  position: relative;
+}
+
+.punk-menu-btn,
+.punk-menu-link {
+  background: transparent;
+  border: none;
+  color: #cccccc;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  position: relative;
+}
+
+.punk-menu-btn::before,
+.punk-menu-link::before {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: #ff0033;
+  transition: width 0.3s ease;
+}
+
+.punk-menu-btn:hover::before,
+.punk-menu-link:hover::before,
+.punk-menu-btn.active::before {
+  width: 60%;
+}
+
+.punk-menu-btn:hover,
+.punk-menu-link:hover,
+.punk-menu-btn.active {
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255, 0, 51, 0.5);
+}
+
+.punk-menu-btn.active {
+  border-color: #ff0033;
+  background: rgba(255, 0, 51, 0.1);
+}
+
+.punk-arrow {
+  font-size: 10px;
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.punk-arrow.rotate {
+  transform: rotate(180deg);
+}
+
+/* ===== SUBMENÚ ===== */
+.punk-submenu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 220px;
+  background: linear-gradient(180deg, #1a0a0a, #2d0a0a);
+  border: 2px solid #ff0033;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8),
+              0 0 30px rgba(255, 0, 51, 0.2);
+  padding: 8px 0;
+  border-radius: 0;
+  animation: punkDropDown 0.2s ease-out;
+}
+
+@keyframes punkDropDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+.punk-submenu::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid #ff0033;
+}
+
+.punk-submenu-item {
+  display: block;
+  padding: 10px 24px;
+  color: #aaaaaa;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+  position: relative;
+}
+
+.punk-submenu-item:hover {
+  color: #ffffff;
+  background: rgba(255, 0, 51, 0.1);
+  border-left-color: #ff0033;
+  padding-left: 30px;
+}
+
+.punk-submenu-item::after {
+  content: '>';
+  position: absolute;
+  right: 15px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  color: #ff0033;
+}
+
+.punk-submenu-item:hover::after {
+  opacity: 1;
+  right: 20px;
+}
+
+/* ===== BOTÓN MOBILE ===== */
+.punk-mobile-btn {
+  display: none;
+  background: transparent;
+  border: 2px solid #ff0033;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 0;
+}
+
+.punk-mobile-btn:hover {
+  background: rgba(255, 0, 51, 0.1);
+  box-shadow: 0 0 20px rgba(255, 0, 51, 0.2);
+}
+
+.punk-hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 24px;
+}
+
+.punk-hamburger span {
+  display: block;
+  height: 2px;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.punk-hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.punk-hamburger.active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.punk-hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ===== MENÚ MOBILE ===== */
+.punk-menu-mobile {
+  display: none;
+  background: linear-gradient(180deg, #0d0505, #1a0a0a);
+  border-top: 2px solid #ff0033;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+
+.punk-menu-mobile.open {
+  max-height: 600px;
+  opacity: 1;
+}
+
+.punk-mobile-item {
+  border-bottom: 1px solid rgba(255, 0, 51, 0.1);
+}
+
+.punk-mobile-btn-menu {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #cccccc;
+  padding: 16px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.punk-mobile-btn-menu:hover,
+.punk-mobile-link:hover {
+  background: rgba(255, 0, 51, 0.05);
+  color: #ffffff;
+}
+
+.punk-mobile-link {
+  display: block;
+  padding: 16px 24px;
+  color: #cccccc;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.punk-mobile-sub {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.punk-mobile-sub.open {
+  max-height: 300px;
+}
+
+.punk-mobile-sub-item {
+  display: block;
+  padding: 12px 40px;
+  color: #888888;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-left: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.punk-mobile-sub-item:hover {
+  color: #ffffff;
+  border-left-color: #ff0033;
+  padding-left: 45px;
+  background: rgba(255, 0, 51, 0.05);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .punk-menu-desktop {
+    display: none;
+  }
+
+  .punk-mobile-btn {
+    display: block;
+  }
+
+  .punk-menu-mobile {
+    display: block;
+  }
+
+  .logo-text {
+    font-size: 22px;
+  }
+
+  .logo-sub {
+    font-size: 8px;
+    letter-spacing: 6px;
+  }
+
+  .punk-container {
+    height: 65px;
+  }
+
+  .punk-submenu {
+    position: static;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    border-left: 2px solid #ff0033;
+    margin-left: 20px;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+  }
+
+  .punk-submenu::before {
+    display: none;
+  }
+
+  .punk-submenu-item {
+    padding: 8px 16px;
+    font-size: 11px;
+  }
+
+  .punk-submenu-item:hover {
+    padding-left: 20px;
+  }
+
+  .punk-submenu-item::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .punk-container {
+    padding: 0 12px;
+    height: 60px;
+  }
+
+  .logo-text {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  .logo-sub {
+    font-size: 7px;
+    letter-spacing: 4px;
+  }
+
+  .punk-mobile-btn {
+    padding: 8px 10px;
+  }
+
+  .punk-hamburger {
+    width: 20px;
+    gap: 4px;
+  }
+
+  .punk-mobile-btn-menu,
+  .punk-mobile-link {
+    padding: 14px 16px;
+    font-size: 12px;
+  }
+
+  .punk-mobile-sub-item {
+    padding: 10px 30px;
+    font-size: 11px;
+  }
+}
+
+/* ===== EFECTOS PUNK ADICIONALES ===== */
+/* Texto parpadeante */
+@keyframes punkBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.punk-navbar .logo-text {
+  animation: punkBlink 3s ease-in-out infinite;
+}
+
+/* Línea de luz en el borde */
+.punk-navbar::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #ff0033 20%, 
+    #ff0033 80%, 
+    
+  );
+  box-shadow: 0 0 30px rgba(255, 0, 51, 0.5);
+  animation: punkGlow 2s ease-in-out infinite;
+}
+
+@keyframes punkGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
